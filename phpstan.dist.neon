@@ -1,0 +1,9 @@
+parameters:
+    level: 6
+    paths:
+        - src
+    tmpDir: var/cache/phpstan
+    phpVersion: 80400
+    bootstrapFiles:
+        - vendor/autoload.php
+

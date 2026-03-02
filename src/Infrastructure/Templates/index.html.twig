@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ app_name }}!{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4">{{ app_name }}</h1>
+            <hr class="my-4">            
+            {% if app.user %}
+                <a class="btn btn-primary btn-lg" href="{{ path('admin') }}" role="button">Дашборд</a>
+                <a class="btn btn-secondary btn-lg" href="{{ path('logout') }}" role="button">Выйти</a>
+            {% else %}
+                <a class="btn btn-primary btn-lg" href="{{ path('login') }}" role="button">Войти</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
