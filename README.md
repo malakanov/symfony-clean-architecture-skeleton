@@ -1,11 +1,13 @@
 # Symfony Docker Project
 
-## Описание
-Этот проект представляет собой современное веб-приложение, построенное на базе фреймворка **Symfony 8** и работающее под управлением **FrankenPHP**. Проект полностью докеризирован для удобства разработки и развертывания.
+[Читать на русском](README.ru.md)
 
-## Архитектура
+## Description
+This project is a modern web application built on the **Symfony 8** framework and running under **FrankenPHP**. The project is fully dockerized for ease of development and deployment.
 
-### Технологический стек
+## Architecture
+
+### Tech Stack
 *   **PHP**: 8.4
 *   **Framework**: Symfony 8.0
 *   **Server**: FrankenPHP (Caddy server)
@@ -14,53 +16,53 @@
 *   **API Docs**: Swagger (zircote)
 *   **Admin Panel**: EasyAdmin Bundle
 
-### Структура кода
-Проект следует принципам **Clean Architecture** (Чистая Архитектура) и **DDD** (Domain-Driven Design), разделяя код на слои:
+### Code Structure
+The project follows **Clean Architecture** and **DDD** (Domain-Driven Design) principles, separating code into layers:
 
-Архитектурные зависимости контролируются с помощью **Deptrac**, который предотвращает нежелательные зависимости между слоями.
+Architectural dependencies are controlled using **Deptrac**, which prevents unwanted dependencies between layers.
 
-*   **src/Domain**: Ядро бизнес-логики. Содержит сущности, интерфейсы репозиториев, DTO и события. Этот слой не зависит от фреймворка или внешних библиотек.
-*   **src/Application**: Слой приложения. Содержит сценарии использования (Use Cases), обработчики событий и сервисы, реализующие бизнес-правила.
-*   **src/Infrastructure**: Слой инфраструктуры. Содержит реализацию интерфейсов домена (репозитории), контроллеры, конфигурацию безопасности, команды консоли и специфичный для фреймворка код.
+*   **src/Domain**: The core of business logic. Contains entities, repository interfaces, DTOs, and events. This layer does not depend on the framework or external libraries.
+*   **src/Application**: The application layer. Contains Use Cases, event handlers, and services implementing business rules.
+*   **src/Infrastructure**: The infrastructure layer. Contains implementations of domain interfaces (repositories), controllers, security configuration, console commands, and framework-specific code.
 
-## Развертывание и использование
+## Deployment and Usage
 
-Для управления проектом используется `Makefile`. Убедитесь, что у вас установлены **Docker** и **Docker Compose**.
+A `Makefile` is used to manage the project. Ensure you have **Docker** and **Docker Compose** installed.
 
-### Первый запуск (Инициализация)
-Для полной инициализации проекта (сборка контейнеров, запуск, создание базы данных и применение миграций) выполните команду:
+### First Run (Initialization)
+To fully initialize the project (build containers, start, create database, and apply migrations), run the command:
 ```bash
 make init
 ```
 
-### Основные команды
+### Main Commands
 
-#### Управление контейнерами
-*   `make build`: Сборка Docker образов.
-*   `make up`: Запуск контейнеров в фоновом режиме.
-*   `make down`: Остановка контейнеров и удаление томов.
-*   `make logs`: Просмотр логов в реальном времени.
-*   `make bash`: Вход в контейнер с PHP (bash).
+#### Container Management
+*   `make build`: Build Docker images.
+*   `make up`: Start containers in the background.
+*   `make down`: Stop containers and remove volumes.
+*   `make logs`: View real-time logs.
+*   `make bash`: Enter the PHP container (bash).
 
-#### База данных
-*   `make db-dev`: Полный сброс базы данных разработки (удаление, создание, миграции).
-*   `make db-test`: Полный сброс тестовой базы данных.
-*   `make db-migrate`: Выполнение миграций базы данных.
+#### Database
+*   `make db-dev`: Full reset of the development database (drop, create, migrate).
+*   `make db-test`: Full reset of the test database.
+*   `make db-migrate`: Execute database migrations.
 
-#### Тестирование и Качество кода
-*   `make test`: Запуск тестов (PHPUnit).
-*   `make cs`: Проверка стиля кода (PHP-CS-Fixer).
-*   `make cs-fix`: Автоматическое исправление стиля кода.
-*   `make rector`: Проверка кода с помощью Rector (анализ).
-*   `make rector-fix`: Автоматическое исправление кода с помощью Rector.
-*   `make stan`: Запуск статического анализатора (PHPStan).
-*   `make deptrac`: Анализ архитектуры (Deptrac).
-*   `make deptrac-debug`: Отладка назначения слоев.
-*   `make mr`: Запуск всех проверок качества кода.
-*   `make consume`: Запуск воркера для обработки сообщений RabbitMQ.
+#### Testing and Code Quality
+*   `make test`: Run tests (PHPUnit).
+*   `make cs`: Check code style (PHP-CS-Fixer).
+*   `make cs-fix`: Automatically fix code style.
+*   `make rector`: Check code with Rector (analysis).
+*   `make rector-fix`: Automatically fix code with Rector.
+*   `make stan`: Run static analyzer (PHPStan).
+*   `make deptrac`: Analyze architecture (Deptrac).
+*   `make deptrac-debug`: Debug layer assignment.
+*   `make mr`: Run all code quality checks.
+*   `make consume`: Start the worker to process RabbitMQ messages.
 
-## Доступ к сервисам
-После запуска (`make up` или `make init`), сервисы будут доступны по следующим адресам:
-*   **Web App**: https://localhost (или http://localhost:8888)
+## Access to Services
+After starting (`make up` or `make init`), services will be available at the following addresses:
+*   **Web App**: https://localhost (or http://localhost:8888)
 *   **API Docs**: https://localhost:8888/docs/api/v1
 *   **Admin Panel**: https://localhost:8888/admin
